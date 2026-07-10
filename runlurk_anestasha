@@ -1,0 +1,15 @@
+#!/bin/sh
+
+while true
+do
+    # Run the server script, appending output to a log file with timestamps
+    stdbuf -oL ./lurkserv_anestasha "$1" "$2" | while IFS= read -r line; do
+        echo "$(date '+%Y-%m-%d %H:%M:%S'): $line"
+    done | tee -a "anestasha_test_lurklog.$1"
+    
+    # Log the crash event with timestamp
+    echo "$(date '+%Y-%m-%d %H:%M:%S'): CRASH" | tee -a "anestasha_test_lurklog.$1"
+    
+    # Wait 2 minutes before restarting the server
+    sleep 120
+done

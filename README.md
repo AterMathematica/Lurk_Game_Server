@@ -17,6 +17,16 @@ Once connected to the server, players create a character and begin the game. The
 -	**lurk_structs.h** defines the structures used to represent Lurk protocol messages 
 -	**runlurk_anestasha** is a shell script that launches and monitors the server. It appends timestamped server output to a log file and will restart the server 2 minutes after a crash.
 
+## Server Architecture
+The following diagram describes the server’s execution flow, beginning with an incoming client connection and the creation of the client thread. The subsequent logic is handled within that client thread. 
+
+A key is provided in the image to improve readability. A PDF version of this diagram is also available [here](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/LURK_Server_Logic.pdf). 
+
+![A diagram that describes the server’s execution flow, beginning with an incoming client connection and the creation of the client thread.](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/LURK_Server_Logic.png)
+
+## Testing & Performance
+Server performance and capacity were evaluated using a testing script provided by Dr. Seth Long. The script included arguments for configurable bot loads and bot actions, to simulate varying levels of user activity. These tests were used to evaluate server behavior under different workloads and discover opportunities for optimization.
+
 ## More on the Lurk Protocol
 The protocol consists of 14 message types that define server-client communication. Each message type represents a specific action or exchange of information between the server and client. The server is responsible for processing game logic, combat results and looting. The client handles server communication and player interaction. 
 
@@ -37,13 +47,3 @@ The protocol consists of 14 message types that define server-client communicatio
 -	**VERSION:** Communicates the server version upon initial connection..
 
 **This protocol was written by Dr. Seth Long. More in-depth protocol information can be found in [this PDF](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/LURK_Protocol.pdf).**
-
-## Server Architecture
-The following diagram describes the server’s execution flow, beginning with an incoming client connection and the creation of the client thread. The subsequent logic is handled within that client thread. 
-
-A key is provided in the image to improve readability. A PDF version of this diagram is also available [here](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/LURK_Server_Logic.pdf). 
-
-![A diagram that describes the server’s execution flow, beginning with an incoming client connection and the creation of the client thread.](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/LURK_Server_Logic.png)
-
-## Testing & Performance
-Server performance and capacity were evaluated using a testing script provided by Dr. Seth Long. The script included arguments for configurable bot loads and bot actions, to simulate varying levels of user activity. These tests were used to evaluate server behavior under different workloads and discover opportunities for optimization.

@@ -4,6 +4,11 @@ This game server, inspired by the [Rusty Lake games](https://www.rustylake.com),
 
 Once connected to the server, players create a character and begin the game. Then they can explore rooms, fight enemies, loot characters, and send messages to other players. 
 
+![A screenshot of the game server in the LurkLake client](https://github.com/AterMathematica/Lurk_Game_Server/blob/main/Documentation/client_functionality_2.png)
+*Pictured: The game server connected to the accompanying LurkLake game client.*
+
+The accompanying game client, LurkLake (pictured above) can be found in this [GitHub repository](https://github.com/AterMathematica/Lurk_Game_Client). Since this server implements the Lurk protocol communication, it is compatible with any game client that uses the Lurk protocol. 
+
 ## Features
 -	**Multithreading:** The server uses multithreading to support concurrent client processing.
 -	**Player interaction:** Connected players can interact with each other through the shared game environment and in-game messages.
